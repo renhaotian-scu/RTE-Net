@@ -4,6 +4,8 @@
 
 A moving target changes the appearance of pixels that it has already left. RTE-Net uses those changes to detect motion while predicting the target's **current extent in the fifth frame**. One encoder processes the five frames and one decoder produces the logits for the reference frame.
 
+> We will release all configuration files and trained model weights in this repository once the paper is formally accepted for publication.
+
 ## Architecture
 
 | Module | Role in the network |
@@ -58,7 +60,7 @@ Supply a backbone with the [MISTNet feature interfaces](https://github.com/ShuCv
 
 For a smaller valid grid, pad the normalized video on the right and bottom and supply the fitted spatial support classifier. The wrapper crops the decoder logits to the valid extent before readout. [Module notes](docs/modules.md) describe the inputs to the fusion and readout stages.
 
-## Release scope
+## Current release
 
 This release includes the three modules, their single-backbone integration and numerical tests. The external backbone, fitted weights, training configurations, calibration procedure, scene-penalty estimator and compressed deployment artifacts are outside this release. Reproducing the benchmark scores requires those additional resources.
 
